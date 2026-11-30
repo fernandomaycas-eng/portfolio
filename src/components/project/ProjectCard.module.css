@@ -1,5 +1,8 @@
 .card {
   position: relative;
+  /* Column, so credits can sit at the bottom and line up across a row of cards. */
+  display: flex;
+  flex-direction: column;
 }
 
 .link {
@@ -143,11 +146,18 @@
 }
 
 /* Compact project credits, aligned with the broadcast spec sheets. */
+/* Pushed to the bottom of the card; the padding keeps a minimum gap above the rule. */
+.creditsWrap {
+  margin-top: auto;
+  padding-top: 0.85rem;
+}
+
 .credits {
   display: grid;
-  gap: 0.65rem;
+  /* Stacked in narrow cards; Role and Tools side by side on a full-width card. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.65rem 2rem;
   padding-top: 0.85rem;
-  margin-top: 0.85rem;
   border-top: 1px solid var(--line);
 }
 

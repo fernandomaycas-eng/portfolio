@@ -37,20 +37,22 @@ export function ProjectCard({ project, index, href }: ProjectCardProps) {
   )
 
   const credits = (project.role?.length || project.tools?.length) ? (
-    <dl className={s.credits}>
-      {!!project.role?.length && (
-        <div>
-          <dt className="eyebrow">Role</dt>
-          <dd>{project.role.join(', ')}</dd>
-        </div>
-      )}
-      {!!project.tools?.length && (
-        <div>
-          <dt className="eyebrow">Tools</dt>
-          <dd>{project.tools.join(', ')}</dd>
-        </div>
-      )}
-    </dl>
+    <div className={s.creditsWrap}>
+      <dl className={s.credits}>
+        {!!project.role?.length && (
+          <div>
+            <dt className="eyebrow">Role</dt>
+            <dd>{project.role.join(', ')}</dd>
+          </div>
+        )}
+        {!!project.tools?.length && (
+          <div>
+            <dt className="eyebrow">Tools</dt>
+            <dd>{project.tools.join(', ')}</dd>
+          </div>
+        )}
+      </dl>
+    </div>
   ) : null
 
   const handlers = {
