@@ -1,0 +1,51 @@
+.root {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--volt);
+}
+
+/* Square volt marker (as in the nav and status tags) with a soft pulse, like an on-air light. */
+.dot {
+  position: relative;
+  width: 0.5rem;
+  height: 0.5rem;
+  flex-shrink: 0;
+  background: var(--volt);
+}
+
+.line {
+  font-size: 0.9rem;
+  color: var(--text-mute);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--volt);
+    animation: pulse 2.4s var(--ease-out) infinite;
+  }
+}
+
+@keyframes pulse {
+  from {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3);
+  }
+}

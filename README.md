@@ -4,7 +4,7 @@ Sports broadcast design, sports social content and filmmaking & editing.
 
 Homepage prototype built with **React + Vite + TypeScript**, lean CSS Modules and **GSAP** (ScrollTrigger) for motion.
 
-> **Status:** prototype. Every project now has its real media. Role and tools are confirmed for all seven projects; project years are intentionally omitted. Nothing is deployed yet. Web media lives in `public/media/` and is published with the site on GitHub Pages (see *Media hosting* and *Deploying* below).
+> **Status:** live at https://fernandomaycas-eng.github.io/portfolio/ (GitHub Pages, free plan). Every project has its real media; role and tools are confirmed, project years are intentionally omitted. Web media lives in `public/media/` and is published with the site on GitHub Pages (see *Media hosting* and *Deploying* below).
 
 ---
 
@@ -24,11 +24,23 @@ The site is configured for GitHub Pages at `/portfolio/` (`base` in `vite.config
 
 ### Deploying (GitHub Pages)
 
-Deployment is manual and must be approved first.
+Changes go live through pull requests:
 
-1. One-time: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-2. **Actions → Deploy to GitHub Pages → Run workflow** (choose the branch to publish). It installs, lints, builds, checks GitHub limits and publishes `dist/` to https://fernandomaycas-eng.github.io/portfolio/.
+1. Work on a branch and open a pull request into `main`. CI (`.github/workflows/ci.yml`) lints, builds and checks GitHub limits.
+2. Once the PR is approved and merged, **Deploy to GitHub Pages** runs automatically on `main` and publishes `dist/` to https://fernandomaycas-eng.github.io/portfolio/ (about two minutes).
 3. Verify the live media: `npm run media:check -- https://fernandomaycas-eng.github.io/portfolio/media`.
+
+A manual redeploy is still available: **Actions → Deploy to GitHub Pages → Run workflow** on `main`. Pages source is set to **GitHub Actions** (Settings → Pages).
+
+### Search and social sharing
+
+- `index.html` holds the description, canonical URL, Open Graph / Twitter Card tags and Person structured data.
+- `public/og-image.png` (1200×630) is the link preview. Edit `scripts/og/og.html` and run `npm run og:image` to regenerate it (uses a local Chrome or Edge, headless).
+- `public/sitemap.xml` lists the page; update `<lastmod>` on major content changes. Search engines only read `robots.txt` at a domain root, so `public/robots.txt` is informational; submit the sitemap in Google Search Console (free) to speed up indexing.
+
+### Optional contact extras
+
+In `src/data/site.ts`, `cv` (a PDF path in `public/`, e.g. `cv/fernando-maycas-cv.pdf`) shows a **Download CV** button, and `motionInSports` (a URL) adds a Motion in Sports link. Both stay hidden while `null`.
 
 Pull requests run the same checks (`.github/workflows/ci.yml`) without deploying.
 

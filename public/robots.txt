@@ -1,0 +1,8 @@
+# Fernando Maycas — portfolio
+# Note: crawlers read robots.txt only at a domain root. This project site lives at
+# /portfolio/, so this file documents intent; with no root robots.txt on
+# fernandomaycas-eng.github.io, everything is crawlable by default.
+User-agent: *
+Allow: /
+
+Sitemap: https://fernandomaycas-eng.github.io/portfolio/sitemap.xml

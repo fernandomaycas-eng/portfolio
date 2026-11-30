@@ -1,5 +1,7 @@
 import { useRef } from 'react'
+import { Availability } from '../components/ui/Availability'
 import { site } from '../data/site'
+import { asset } from '../lib/media'
 import { useReveal } from '../lib/useReveal'
 import s from './Contact.module.css'
 
@@ -26,9 +28,12 @@ export function Contact() {
         </h2>
 
         <div className={s.grid}>
-          <p className={s.pitch} data-reveal>
-            Broadcast packages, matchday content, social campaigns and film. Get in touch to talk about a project.
-          </p>
+          <div className={s.intro} data-reveal>
+            <p className={s.pitch}>
+              Broadcast packages, matchday content, social campaigns and film. Get in touch to talk about a project.
+            </p>
+            <Availability />
+          </div>
 
           <div data-reveal>
             <p className="eyebrow">Email</p>
@@ -39,15 +44,25 @@ export function Contact() {
             ) : (
               <p className={`${s.email} ${s.tbc}`}>Contact email — placeholder</p>
             )}
+            {/* Shown only once a CV PDF is set in site.ts. */}
+            {site.cv && (
+              <a className={s.cv} href={asset(site.cv)} download>
+                Download CV <span aria-hidden="true">↓</span>
+              </a>
+            )}
           </div>
 
           <div data-reveal>
             <p className="eyebrow">Elsewhere</p>
             <ul className={s.links}>
-              {site.links.map((l) =>
+              {[
+                ...site.links,
+                // Shown only once the Motion in Sports URL is set in site.ts.
+                ...(site.motionInSports ? [{ label: 'Motion in Sports', href: site.motionInSports }] : []),
+              ].map((l) =>
                 l.href ? (
                   <li key={l.label}>
-                    <a href={l.href} target="_blank" rel="noreferrer" className={s.link}>
+                    <a href={l.href} target="_blank" rel="noopener noreferrer" className={s.link}>
                       {l.label} <span aria-hidden="true">↗</span>
                     </a>
                   </li>

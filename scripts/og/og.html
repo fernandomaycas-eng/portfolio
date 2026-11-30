@@ -1,0 +1,178 @@
+<!doctype html>
+<!-- Source for public/og-image.jpg (1200×630). Regenerate with: npm run og:image -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face {
+        font-family: 'Barlow Condensed';
+        font-weight: 800;
+        src: url('../../node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-800-normal.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Barlow Condensed';
+        font-weight: 700;
+        src: url('../../node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Inter Tight';
+        font-weight: 100 900;
+        src: url('../../node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2') format('woff2');
+      }
+
+      :root {
+        --carbon: #0c0c0c;
+        --off: #f2f2ed;
+        --volt: #c5ff00;
+        --mute: rgb(242 242 237 / 0.58);
+        --line: rgb(242 242 237 / 0.14);
+      }
+
+      * {
+        margin: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: var(--carbon);
+        color: var(--off);
+        font-family: 'Inter Tight', sans-serif;
+      }
+
+      .card {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        padding: 64px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 456px;
+        gap: 48px;
+      }
+
+      /* Broadcast title-safe frame, as drawn on the site's placeholders. */
+      .card::before {
+        content: '';
+        position: absolute;
+        inset: 24px;
+        border: 1px solid var(--line);
+        pointer-events: none;
+      }
+
+      .text {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--mute);
+      }
+
+      .eyebrow::before {
+        content: '';
+        width: 12px;
+        height: 12px;
+        background: var(--volt);
+      }
+
+      .name {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-weight: 800;
+        font-size: 138px;
+        line-height: 0.84;
+        text-transform: uppercase;
+        letter-spacing: -0.005em;
+      }
+
+      .tagline {
+        margin-top: 26px;
+        font-family: 'Barlow Condensed', sans-serif;
+        font-weight: 700;
+        font-size: 40px;
+        line-height: 1;
+        text-transform: uppercase;
+        letter-spacing: 0.01em;
+      }
+
+      .dot {
+        color: var(--volt);
+      }
+
+      .foot {
+        display: flex;
+        justify-content: space-between;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        font-size: 17px;
+        color: var(--mute);
+      }
+
+      .foot strong {
+        color: var(--off);
+        font-weight: 600;
+      }
+
+      .frames {
+        align-self: center;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+
+      .frames > img,
+      .lead img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+      }
+
+      .lead {
+        position: relative;
+        grid-column: 1 / -1;
+      }
+
+      /* Volt wipe bar, the site's media reveal motif. */
+      .lead::before {
+        content: '';
+        position: absolute;
+        left: -14px;
+        top: 0;
+        bottom: 0;
+        width: 6px;
+        background: var(--volt);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="text">
+        <p class="eyebrow">Portfolio · Madrid, Spain</p>
+        <div>
+          <h1 class="name">Fernando<br />Maycas</h1>
+          <p class="tagline">Sports<span class="dot">.</span> Motion<span class="dot">.</span> Broadcast<span class="dot">.</span></p>
+        </div>
+        <p class="foot">
+          <strong>Sports broadcast design &amp; motion</strong>
+          <span>fernandomaycas-eng.github.io/portfolio</span>
+        </p>
+      </div>
+      <div class="frames">
+        <div class="lead"><img src="../../public/media/premier-league/opening-sequence.jpg" alt="" /></div>
+        <img src="../../public/media/laliga/matchday-intro.jpg" alt="" />
+        <img src="../../public/media/brazil/copa-unidavi-opening.jpg" alt="" />
+      </div>
+    </div>
+  </body>
+</html>
