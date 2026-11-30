@@ -1,5 +1,5 @@
 import type { RefObject } from 'react'
-import { gsap, MOTION_OK, useGSAP } from './gsap'
+import { gsap, MOTION_OK, PLAY_ONCE, useGSAP } from './gsap'
 
 /**
  * Scroll-triggered reveals for everything inside `scope`:
@@ -34,7 +34,8 @@ export function useReveal(scope: RefObject<HTMLElement | null>) {
             duration: isLine ? 1.05 : 0.9,
             ease: isLine ? 'expo.out' : 'power3.out',
             delay: Math.min(order, 6) * 0.07,
-            scrollTrigger: { trigger: isLine ? el.parentElement : el, start: 'top 88%', once: true },
+            // Plays once (default toggleActions). Not `once: true`: see PLAY_ONCE in lib/gsap.
+            scrollTrigger: { trigger: isLine ? el.parentElement : el, start: 'top 88%', ...PLAY_ONCE },
           })
         })
 
@@ -46,7 +47,7 @@ export function useReveal(scope: RefObject<HTMLElement | null>) {
           gsap.set(bar, { scaleX: 0, transformOrigin: 'left center' })
           const delay = Number(el.dataset.wipeDelay ?? 0)
           gsap
-            .timeline({ delay, scrollTrigger: { trigger: el, start: 'top 85%', once: true } })
+            .timeline({ delay, scrollTrigger: { trigger: el, start: 'top 85%', ...PLAY_ONCE } })
             .to(bar, { scaleX: 1, duration: 0.5, ease: 'power4.in' })
             .set(content, { clipPath: 'inset(0 0% 0 0)' })
             .set(bar, { transformOrigin: 'right center' })

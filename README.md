@@ -4,7 +4,7 @@ Sports broadcast design, sports social content and filmmaking & editing.
 
 Homepage prototype built with **React + Vite + TypeScript**, lean CSS Modules and **GSAP** (ScrollTrigger) for motion.
 
-> **Status:** prototype. Project names are real, but all media, descriptions and credits are clearly labelled **placeholders** until assets and details are supplied. Nothing is deployed yet.
+> **Status:** prototype. Every project now has its real media. Credits not yet confirmed (role, tools, some years) show *To be confirmed*. Nothing is deployed yet. Web media lives in `public/media/` and is published with the site on GitHub Pages (see *Media hosting* and *Deploying* below).
 
 ---
 
@@ -22,6 +22,16 @@ npm run lint
 
 The site is configured for GitHub Pages at `/portfolio/` (`base` in `vite.config.ts`). All media paths go through `asset()` in `src/lib/media.ts`, so changing the base in one place is enough.
 
+### Deploying (GitHub Pages)
+
+Deployment is manual and must be approved first.
+
+1. One-time: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. **Actions → Deploy to GitHub Pages → Run workflow** (choose the branch to publish). It installs, lints, builds, checks GitHub limits and publishes `dist/` to https://fernandomaycas-eng.github.io/portfolio/.
+3. Verify the live media: `npm run media:check -- https://fernandomaycas-eng.github.io/portfolio/media`.
+
+Pull requests run the same checks (`.github/workflows/ci.yml`) without deploying.
+
 ---
 
 ## Project structure
@@ -34,7 +44,7 @@ src/
     categories.ts       the three disciplines and their sub-categories
     site.ts             name, hero lines, about copy, contact links, nav
   components/
-    media/              MediaFrame (native-ratio video/image) + Placeholder
+    media/              MediaFrame (native-ratio video/image, sound toggle), VideoPlayer (full video modal), Placeholder
     project/            ProjectCard, ProjectGrid
     ui/                 SectionHeader, StatusTag, WipeReveal
     layout/             Nav, Footer
@@ -42,16 +52,16 @@ src/
   lib/                  gsap setup, scroll reveal hook, media helpers
   styles/global.css     design tokens, reset, utilities
 public/
-  media/                web-optimised exports go here (create when needed)
+  media/                web-optimised exports (not committed yet)
 ```
 
 ### Homepage sections
 
 - Navigation: Broadcast · Social · Film · About · Contact (full-screen menu on mobile)
 - Typographic hero — *Sports. Motion. Broadcast.* with discipline ticker
-- **01 Broadcast Design** — featured LaLiga Broadcast Package (opener, deliverables, four system components), then Premier League Broadcast Package and Brazil — Opening Sequence
-- **02 Sports Social Content** — three story projects
-- **03 Filmmaking & Editing** — one project (placeholder)
+- **01 Broadcast Design** — three packages with the full layout: LaLiga Broadcast Package and Premier League Broadcast Package (concepts, with component strips), then Copa UNIDAVI 2026 — Opening Sequence (client: UNIDAVI)
+- **02 Sports Social Content** — Brighton, Harry Kane and Riquelme (client: MIS — Motion in Sports), 16:9
+- **03 Filmmaking & Editing** — Carrera Popular AESAN 25 — Aftermovie (client: AESAN)
 - **04 About**
 - **05 Contact**, footer
 
@@ -71,11 +81,11 @@ Never commit masters or project files (`.mov`, `.prproj`, `.aep`, `.hip`, `.psd`
 | 9:16 | 1080×1920 H.264 MP4 | 1080×1920 JPG/WebP |
 | 4:5 / 1:1 | 1080×1350 / 1080×1080 | same size |
 
-Keep looping previews short (6–15 s) and small (ideally < 8 MB). For long films with sound, consider hosting on Vimeo/YouTube or a CDN and pointing `src` at the absolute URL.
+Keep looping previews short (6–15 s) and small (ideally < 8 MB). Long pieces with sound get two files: a silent 8 s 720p teaser for the card (`<name>-teaser.mp4`) and the full 1080p video with audio, which only downloads when the visitor presses **Watch**.
 
 Place files under `public/media/`, e.g. `public/media/brazil-opening-sequence/cover.mp4`.
 
-Social story assets: set each frame's `aspect` to the real export (e.g. `'9:16'` or `'4:5'`). The frame and grid adapt to it — nothing is forced into a fixed ratio.
+Set each asset's `aspect` to the real export (e.g. `'16:9'`, `'9:16'` or `'4:5'`). The frame and grid adapt to it — nothing is forced into a fixed ratio.
 
 ### 2. Point the data at the files
 
@@ -93,6 +103,32 @@ cover: {
 
 As soon as `src` is set, the placeholder frame is replaced by the real media at its native ratio. Videos are muted, inline, `preload="none"`, and only play while on screen (or on hover in the work grid). Nothing autoplays with sound, and nothing plays when the visitor prefers reduced motion.
 
+- `audio: true` on a `MediaAsset` (whose file has a soundtrack) adds a **Sound on** button: the loop restarts with sound and plays through once.
+- `video: { src, duration }` on a `Project` adds a **Watch** button to its card, opening the complete piece with sound and controls in a modal player.
+
+### Media hosting
+
+Web media is committed in `public/media/` and published with the site on **GitHub Pages** (free plan, no Git LFS, no paid services). Keep within GitHub's limits:
+
+| Limit | Value | Current |
+| --- | --- | --- |
+| Single file (git push warns over 50 MiB, rejects over 100 MiB) | keep each file under 50 MiB | largest 48.9 MiB (AESAN aftermovie) |
+| Published Pages site | 1 GB | about 216 MB |
+| Repository (recommended) | under 1 GB | about 215 MB of media |
+| Pages bandwidth (soft) | 100 GB / month | — |
+
+`npm run media:limits` checks the files and `dist/` against these limits, and runs in CI and before every deploy. Re-encode anything that would exceed 50 MiB rather than committing it. Replacing a video adds its full size to the repository history again, so prefer final exports.
+
+#### Moving media to an external host later
+
+The site can load every `media/…` file from another host without code changes:
+
+1. Upload the contents of `public/media/` to the host with the same folder structure. Files must be publicly readable, served with `Content-Type: video/mp4` / `image/jpeg`, and support HTTP range requests (any CDN or object store does).
+2. Check the upload: `npm run media:check -- https://<host URL>` (size, type and range support for every file).
+3. Set the repository variable `MEDIA_BASE_URL` (Settings → Secrets and variables → Actions → Variables) to that URL. Locally, use `VITE_MEDIA_BASE_URL` (see `.env.example`). Builds then point at the host and leave `media/` out of `dist/`.
+
+`npm run media:upload -- <bucket>` uploads to a Cloudflare R2 bucket with Wrangler, if that host is ever used.
+
 ### 3. Set the project status
 
 - `client` — commissioned work with publication rights confirmed (labelled **Client project**)
@@ -103,7 +139,7 @@ LaLiga and Premier League packages are confirmed concept work and stay `concept`
 
 ### 4. Add a new project
 
-Append an object to `projects` in `src/data/projects.ts` with the right `category` (`broadcast`, `social` or `film`). It appears in that section automatically. In Broadcast Design, the project with `featured: true` gets the full package layout (deliverables and component frames). No component changes are needed.
+Append an object to `projects` in `src/data/projects.ts` with the right `category` (`broadcast`, `social` or `film`). It appears in that section automatically. In Broadcast Design, projects with `featured: true` get the full package layout (spec sheet, plus deliverables and component frames when present). No component changes are needed.
 
 ### Contact details
 

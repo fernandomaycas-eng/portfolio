@@ -29,7 +29,7 @@ export function ProjectGrid({ projects, startIndex = 0, layout = 'auto' }: Proje
         gsap.set(cards, { autoAlpha: 0, y: 48 })
         ScrollTrigger.batch(cards, {
           start: 'top 90%',
-          once: true,
+          // Not `once: true` (see PLAY_ONCE); re-entering just re-tweens to the same values.
           onEnter: (batch) =>
             gsap.to(batch, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.1, ease: 'power3.out', overwrite: true }),
         })

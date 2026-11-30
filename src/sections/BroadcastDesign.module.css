@@ -3,6 +3,11 @@
   padding-top: clamp(4rem, 9vw, 8rem);
 }
 
+.packages {
+  display: grid;
+  gap: clamp(5rem, 11vw, 10rem);
+}
+
 .projectBar {
   display: flex;
   flex-wrap: wrap;
@@ -36,6 +41,13 @@
   font-size: clamp(1.1rem, 1rem + 0.5vw, 1.45rem);
   line-height: 1.4;
   max-width: 38ch;
+  text-wrap: pretty;
+}
+
+.description {
+  margin-top: 1rem;
+  max-width: 52ch;
+  color: var(--text-mute);
   text-wrap: pretty;
 }
 
@@ -106,9 +118,36 @@
   margin-top: clamp(4rem, 9vw, 8rem);
 }
 
-@media (min-width: 900px) {
+/* Odd count on two columns: last frame spans the row. */
+@media (max-width: 699px) {
+  .components > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 700px) {
   .components {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .components[data-count='4'] {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* One row of up to five frames on wide screens. */
+@media (min-width: 1200px) {
+  .components {
+    grid-template-columns: repeat(var(--cols, 5), 1fr);
+  }
+
+  .components[data-count='4'] {
+    --cols: 4;
+  }
+
+  .components[data-count='3'],
+  .components[data-count='6'] {
+    --cols: 3;
   }
 }
 
@@ -116,5 +155,20 @@
   .sheet {
     grid-template-columns: 1.3fr 1fr 1fr;
     gap: 3rem;
+  }
+}
+
+.client {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+
+/* No deliverables column (single-piece projects): copy and specs share the row. */
+@media (min-width: 1000px) {
+  .sheet[data-deliverables='false'] {
+    grid-template-columns: 1.3fr 1fr;
   }
 }

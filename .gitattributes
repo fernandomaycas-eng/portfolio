@@ -1,0 +1,10 @@
+# Media is stored as-is: never line-ending converted or diffed.
+*.mp4 binary
+*.webm binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.avif binary
+*.gif binary
+*.woff2 binary

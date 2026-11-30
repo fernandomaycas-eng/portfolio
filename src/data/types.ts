@@ -36,6 +36,22 @@ export interface MediaAsset {
   alt: string
   /** Short slot name shown on the placeholder, e.g. "Competition opener". */
   label?: string
+  /**
+   * The video file has a soundtrack. It still autoplays muted; a "Sound on"
+   * button lets the visitor restart it with sound. Never autoplays audio.
+   */
+  audio?: boolean
+}
+
+/**
+ * Full-length video with sound, opened in a player on demand.
+ * Nothing downloads until the visitor presses "Watch"; the card shows the cover teaser meanwhile.
+ */
+export interface FullVideo {
+  /** Path relative to `public/` or https URL. */
+  src: string
+  /** Running time shown on the button, e.g. "1:44". */
+  duration: string
 }
 
 export interface BreakdownStep {
@@ -55,15 +71,20 @@ export interface Project {
   client?: string
   year?: string
   role?: string[]
+  /** One-line lead shown large. */
   summary: string
+  /** Optional supporting paragraphs shown under the summary. */
+  description?: string[]
   /** Main frame used in grids and as the case-study hero. */
   cover: MediaAsset
+  /** Complete piece with sound; adds a "Watch" button that opens the player. */
+  video?: FullVideo
   /** Supporting frames: stills or system components. */
   frames?: MediaAsset[]
   deliverables?: string[]
   tools?: string[]
   breakdown?: BreakdownStep[]
-  /** Lead project of its category, shown with the full package layout (one per category). */
+  /** Shown with the full package layout (cover, deliverables, component frames) instead of a card. */
   featured?: boolean
 }
 

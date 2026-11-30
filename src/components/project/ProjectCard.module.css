@@ -74,3 +74,70 @@
   font-size: 0.85rem;
   color: var(--text-mute);
 }
+
+.client {
+  margin-top: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.summary {
+  margin-top: 0.9rem;
+  max-width: 46ch;
+  font-size: 0.95rem;
+  color: var(--text-mute);
+  text-wrap: pretty;
+}
+
+/* Frame that opens the full video. */
+.watch {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+
+.watch:focus-visible {
+  outline: 2px solid var(--volt);
+  outline-offset: 4px;
+}
+
+/* "Watch" chip: same volt chip as the sound toggle, lower-right inside the safe area. */
+.chip {
+  position: absolute;
+  right: 3.5%;
+  bottom: 6%;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 0.95rem 0.6rem 0.8rem;
+  background: var(--volt);
+  color: var(--carbon);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.card:hover .chip,
+.watch:focus-visible .chip {
+  transform: scale(1.04);
+}
+
+.play {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0.32rem 0 0.32rem 0.52rem;
+  border-color: transparent transparent transparent currentColor;
+}
+
+.time {
+  padding-left: 0.6rem;
+  border-left: 1px solid rgb(12 12 12 / 0.3);
+  font-weight: 600;
+}
