@@ -95,3 +95,32 @@ a.email:focus-visible {
     gap: 3rem;
   }
 }
+
+.intro {
+  display: grid;
+  align-content: start;
+  gap: 1.75rem;
+}
+
+/* Optional CV download: same volt chip as the Watch / Sound buttons. */
+.cv {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+  padding: 0.65rem 0.95rem 0.6rem;
+  background: var(--volt);
+  color: var(--carbon);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.cv:hover,
+.cv:focus-visible {
+  transform: scale(1.04);
+}

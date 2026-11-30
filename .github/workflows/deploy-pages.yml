@@ -1,13 +1,16 @@
-# Builds the site (including public/media/) and publishes it to GitHub Pages.
+# Builds the site (including public/media/) and publishes it to GitHub Pages
+# at https://fernandomaycas-eng.github.io/portfolio/.
 #
-# Manual only for now: nothing deploys until someone runs this workflow from the
-# Actions tab ("Deploy to GitHub Pages" → Run workflow). Once deployments are approved,
-# add a `push: branches: [main]` trigger to publish on every merge.
+# Runs automatically after every merge (push) to main, i.e. once a pull request is
+# approved and merged. It can still be started by hand from the Actions tab
+# ("Deploy to GitHub Pages" → Run workflow).
 #
-# One-time repository setting: Settings → Pages → Build and deployment → Source: GitHub Actions.
+# One-time repository setting (done): Settings → Pages → Source: GitHub Actions.
 name: Deploy to GitHub Pages
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:

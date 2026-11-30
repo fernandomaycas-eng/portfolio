@@ -63,3 +63,11 @@
   font-size: clamp(1.9rem, 3.6vw, 3.25rem);
   line-height: 0.95;
 }
+
+/* The copy now runs longer than the portrait: keep the photo beside it while reading. */
+@media (min-width: 900px) {
+  .portrait {
+    position: sticky;
+    top: calc(var(--nav-h) + 2rem);
+  }
+}
