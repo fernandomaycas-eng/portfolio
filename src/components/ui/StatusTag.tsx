@@ -4,6 +4,7 @@ import s from './StatusTag.module.css'
 const LABEL: Record<ProjectStatus, string> = {
   client: 'Client project',
   concept: 'Concept',
+  original: 'Original production',
   placeholder: 'Placeholder',
 }
 

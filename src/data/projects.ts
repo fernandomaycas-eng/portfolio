@@ -11,8 +11,6 @@ import type { CategoryId, MediaAsset, Project } from './types'
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
-const SUMMARY_TBC = 'Project description to be written.'
-
 /**
  * Looping 16:9 broadcast clip (muted) in `public/media/<file>.mp4` with a matching `.jpg` poster.
  * Converted from the original GIFs at native resolution and frame timing.
@@ -48,12 +46,10 @@ export const projects: Project[] = [
     status: 'concept',
     featured: true,
     tags: ['Broadcast package', 'Graphics system'],
-    // Wording from the project's own intro card (Intro_Text.png).
-    summary: 'A self-initiated broadcast motion design study inspired by LaLiga’s current visual identity.',
+    summary: 'A self-initiated broadcast motion design concept inspired by LaLiga’s visual identity.',
     description: [
-      'The project explores how its existing graphic language can be translated and expanded across matchday intros, live score graphics, player IDs, lineups, match events, statistics and post-match content.',
-      'The system maintains LaLiga’s bold red, black and white aesthetic while developing a consistent motion language for television and digital broadcast.',
-      'Unofficial concept created for portfolio purposes.',
+      'The project explores a cohesive graphics system across matchday introductions, player presentations, live scores, lineups, match events and statistics, combining bold typography, dynamic animations and a distinctive red, black and white aesthetic.',
+      'Unofficial concept created for portfolio purposes. Not affiliated with or endorsed by LaLiga.',
     ],
     cover: clip('laliga/matchday-intro', 'Matchday intro', 'LaLiga matchday intro: Atlético de Madrid vs Real Madrid'),
     frames: [
@@ -73,7 +69,11 @@ export const projects: Project[] = [
     status: 'concept',
     featured: true,
     tags: ['Broadcast package', 'Graphics system'],
-    summary: SUMMARY_TBC,
+    summary: 'A self-initiated broadcast motion design concept inspired by the Premier League’s visual identity.',
+    description: [
+      'The project explores a cohesive graphics system across match introductions, player presentations, live scoreboards, match statistics and goal graphics, combining bold typography, dynamic transitions and a distinctive purple and magenta aesthetic.',
+      'Unofficial concept created for portfolio purposes. Not affiliated with or endorsed by the Premier League.',
+    ],
     // Master opening sequence (from PL_PREVIEW_MASTER_.mp4): 1080p, with soundtrack.
     cover: {
       ...clip(
@@ -131,13 +131,13 @@ export const projects: Project[] = [
   },
 
   /* ── Sports Social Content ──────────────────────────────────────────────── */
-  // Client work for MIS — Motion in Sports (confirmed). Spanish-language, 16:9.
+  // Original productions under Fernando’s own brand, MIS — Motion in Sports. Spanish-language, 16:9.
   {
     slug: 'social-brighton',
     title: 'Brighton',
     category: 'social',
-    status: 'client',
-    client: 'MIS — Motion in Sports',
+    status: 'original',
+    brand: 'MIS — Motion in Sports',
     tags: ['Social video', 'Motion graphics'],
     summary:
       'How Brighton turned Moisés Caicedo from a £4M signing into a £100M British-record sale, and the data-led model behind it.',
@@ -148,8 +148,8 @@ export const projects: Project[] = [
     slug: 'social-harry-kane',
     title: 'Harry Kane',
     category: 'social',
-    status: 'client',
-    client: 'MIS — Motion in Sports',
+    status: 'original',
+    brand: 'MIS — Motion in Sports',
     tags: ['Social video', 'Motion graphics'],
     summary:
       'Harry Kane’s career story, from four loan spells to Tottenham’s all-time top scorer and a Bundesliga title with Bayern Munich.',
@@ -160,8 +160,8 @@ export const projects: Project[] = [
     slug: 'social-riquelme',
     title: 'Riquelme',
     category: 'social',
-    status: 'client',
-    client: 'MIS — Motion in Sports',
+    status: 'original',
+    brand: 'MIS — Motion in Sports',
     tags: ['Social video', 'Motion graphics'],
     summary: 'Riquelme and Villarreal’s 2005/06 Champions League run, all the way to the semi-final against Arsenal.',
     cover: teaser('social/riquelme', 'Riquelme story: Villarreal 2005/06 title card'),

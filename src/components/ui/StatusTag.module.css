@@ -28,3 +28,14 @@
 .tag[data-status='client'] {
   color: var(--text);
 }
+
+.tag[data-status='original'] {
+  color: var(--text);
+  max-width: 9.5em;
+  white-space: normal;
+  line-height: 1.25;
+}
+
+.tag[data-status='original']::before {
+  flex-shrink: 0;
+}

@@ -29,7 +29,7 @@ export function ProjectCard({ project, index, href }: ProjectCardProps) {
       </span>
       <div className={s.text}>
         <h3 className={`display ${s.title}`}>{project.title}</h3>
-        {project.client && <p className={s.client}>{project.client}</p>}
+        {(project.brand || project.client) && <p className={s.client}>{project.brand ?? project.client}</p>}
         {project.tags.length > 0 && <p className={s.sub}>{project.tags.join(' · ')}</p>}
       </div>
       <StatusTag status={project.status} />

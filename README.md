@@ -60,7 +60,7 @@ public/
 - Navigation: Broadcast · Social · Film · About · Contact (full-screen menu on mobile)
 - Typographic hero — *Sports. Motion. Broadcast.* with discipline ticker
 - **01 Broadcast Design** — three packages with the full layout: LaLiga Broadcast Package and Premier League Broadcast Package (concepts, with component strips), then Copa UNIDAVI 2026 — Opening Sequence (client: UNIDAVI)
-- **02 Sports Social Content** — Brighton, Harry Kane and Riquelme (client: MIS — Motion in Sports), 16:9
+- **02 Sports Social Content** — Brighton, Harry Kane and Riquelme (original productions under Fernando’s own brand, MIS — Motion in Sports), 16:9
 - **03 Filmmaking & Editing** — Carrera Popular AESAN 25 — Aftermovie (client: AESAN)
 - **04 About**
 - **05 Contact**, footer
@@ -133,6 +133,7 @@ The site can load every `media/…` file from another host without code changes:
 
 - `client` — commissioned work with publication rights confirmed (labelled **Client project**)
 - `concept` — self-initiated, not commissioned (labelled **Concept**)
+- `original` — original production under the creator’s own brand (labelled **Original production**; use `brand`, not `client`)
 - `placeholder` — details not provided yet (labelled **Placeholder**)
 
 LaLiga and Premier League packages are confirmed concept work and stay `concept`. Only fill `client`, `year`, `role` and `tools` with verified information.

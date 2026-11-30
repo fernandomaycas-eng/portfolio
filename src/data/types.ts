@@ -14,11 +14,12 @@ export type CategoryId = 'broadcast' | 'social' | 'film'
  * What kind of work a project is. Shown as a label so nothing is overstated.
  * - `client`: commissioned work for a real client (publication rights confirmed).
  * - `concept`: self-initiated / speculative work, not commissioned.
+ * - `original`: original content produced under the creator’s own brand.
  * - `placeholder`: project details not provided yet.
  *
  * Independently, any frame without a `src` renders as a labelled placeholder.
  */
-export type ProjectStatus = 'client' | 'concept' | 'placeholder'
+export type ProjectStatus = 'client' | 'concept' | 'original' | 'placeholder'
 
 export interface MediaAsset {
   /** `video` plays muted & inline; `image` renders responsively. */
@@ -69,6 +70,8 @@ export interface Project {
   status: ProjectStatus
   /** Only fill in when publication rights are confirmed. */
   client?: string
+  /** Creator-owned production brand, distinct from an external client. */
+  brand?: string
   year?: string
   role?: string[]
   /** One-line lead shown large. */
