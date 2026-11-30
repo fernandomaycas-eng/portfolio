@@ -1,0 +1,87 @@
+.frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--carbon-2);
+  isolation: isolate;
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* Asset already matches the frame ratio; `cover` only absorbs rounding. */
+  object-fit: cover;
+}
+
+/* Sound toggle: volt chip in the lower-right, inside the title-safe area. */
+.sound {
+  position: absolute;
+  right: 3.5%;
+  bottom: 5%;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 0.95rem 0.6rem 0.8rem;
+  background: var(--volt);
+  color: var(--carbon);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+  transition: transform 0.4s var(--ease-out), background-color 0.25s, color 0.25s;
+}
+
+.sound:hover {
+  transform: scale(1.04);
+}
+
+.sound[aria-pressed='true'] {
+  background: var(--carbon);
+  color: var(--volt);
+  box-shadow: inset 0 0 0 1px var(--volt);
+}
+
+/* Three-bar level meter; bounces only while sound is on. */
+.bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 0.75rem;
+}
+
+.bars span {
+  width: 3px;
+  height: 35%;
+  background: currentColor;
+}
+
+.bars[data-on='true'] span {
+  animation: level 0.9s ease-in-out infinite alternate;
+}
+
+.bars[data-on='true'] span:nth-child(2) {
+  animation-delay: -0.3s;
+}
+
+.bars[data-on='true'] span:nth-child(3) {
+  animation-delay: -0.6s;
+}
+
+@keyframes level {
+  from {
+    height: 25%;
+  }
+  to {
+    height: 100%;
+  }
+}
+
+/* Decorative loops: never show native play overlays (e.g. iOS Low Power Mode). */
+.media::-webkit-media-controls,
+.media::-webkit-media-controls-start-playback-button {
+  display: none !important;
+}

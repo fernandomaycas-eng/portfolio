@@ -1,0 +1,58 @@
+# Builds the site (including public/media/) and publishes it to GitHub Pages.
+#
+# Manual only for now: nothing deploys until someone runs this workflow from the
+# Actions tab ("Deploy to GitHub Pages" → Run workflow). Once deployments are approved,
+# add a `push: branches: [main]` trigger to publish on every merge.
+#
+# One-time repository setting: Settings → Pages → Build and deployment → Source: GitHub Actions.
+name: Deploy to GitHub Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; never cancel one that is already publishing.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      # Media is served from this site. To move it to an external host later, set the
+      # repository variable MEDIA_BASE_URL; the build then points at it and leaves media/ out.
+      - run: npm run build
+        env:
+          VITE_MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
+      - name: Check GitHub size limits
+        run: npm run media:limits
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

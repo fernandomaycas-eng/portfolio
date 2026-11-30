@@ -1,0 +1,169 @@
+.card {
+  position: relative;
+  /* Column, so credits can sit at the bottom and line up across a row of cards. */
+  display: flex;
+  flex-direction: column;
+}
+
+.link {
+  display: block;
+}
+
+.media {
+  position: relative;
+  overflow: hidden;
+}
+
+.media > * {
+  transition: transform 0.9s var(--ease-out);
+}
+
+/* Volt underline that draws in on hover — a lower-third accent. */
+.media::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--volt);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease-out);
+  z-index: 2;
+}
+
+.card:hover .media > *,
+.card:focus-within .media > * {
+  transform: scale(1.025);
+}
+
+.card:hover .media::after,
+.card:focus-within .media::after {
+  transform: scaleX(1);
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  margin-top: 1rem;
+}
+
+.number {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.2;
+  color: var(--text-faint);
+  transition: color 0.3s;
+}
+
+.card:hover .number,
+.card:focus-within .number {
+  color: var(--volt);
+}
+
+.title {
+  font-size: clamp(1.6rem, 2.6vw, 2.5rem);
+  line-height: 0.95;
+}
+
+.sub {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--text-mute);
+}
+
+.client {
+  margin-top: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.summary {
+  margin-top: 0.9rem;
+  max-width: 46ch;
+  font-size: 0.95rem;
+  color: var(--text-mute);
+  text-wrap: pretty;
+}
+
+/* Frame that opens the full video. */
+.watch {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+
+.watch:focus-visible {
+  outline: 2px solid var(--volt);
+  outline-offset: 4px;
+}
+
+/* "Watch" chip: same volt chip as the sound toggle, lower-right inside the safe area. */
+.chip {
+  position: absolute;
+  right: 3.5%;
+  bottom: 6%;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 0.95rem 0.6rem 0.8rem;
+  background: var(--volt);
+  color: var(--carbon);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.card:hover .chip,
+.watch:focus-visible .chip {
+  transform: scale(1.04);
+}
+
+.play {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0.32rem 0 0.32rem 0.52rem;
+  border-color: transparent transparent transparent currentColor;
+}
+
+.time {
+  padding-left: 0.6rem;
+  border-left: 1px solid rgb(12 12 12 / 0.3);
+  font-weight: 600;
+}
+
+/* Compact project credits, aligned with the broadcast spec sheets. */
+/* Pushed to the bottom of the card; the padding keeps a minimum gap above the rule. */
+.creditsWrap {
+  margin-top: auto;
+  padding-top: 0.85rem;
+}
+
+.credits {
+  display: grid;
+  /* Stacked in narrow cards; Role and Tools side by side on a full-width card. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.65rem 2rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.credits dd {
+  margin-top: 0.25rem;
+  font-size: 0.82rem;
+  color: var(--text-mute);
+  overflow-wrap: anywhere;
+}
