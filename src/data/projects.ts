@@ -4,8 +4,8 @@ import type { CategoryId, MediaAsset, Project } from './types'
  * ─────────────────────────────────────────────────────────────────────────────
  *  PROJECT DATA
  *  Every project now has its real media. Client names are shown only where
- *  Fernando confirmed they may be credited; unknown credits stay TBC.
- *  - Fill `client`, `year`, `role` and `tools` only with verified information.
+ *  Fernando confirmed they may be credited. Roles and tools are confirmed; project years are intentionally omitted.
+ *  - Fill `client`, `role` and `tools` only with verified information.
  *  - Set each frame's `aspect` to the real asset's ratio when media arrives.
  *  See README → "Adding or replacing work".
  * ─────────────────────────────────────────────────────────────────────────────
@@ -40,6 +40,8 @@ export const projects: Project[] = [
   /* ── Broadcast Design ───────────────────────────────────────────────────── */
   {
     slug: 'laliga-broadcast-package',
+    role: ["Creative Direction","Design & Motion"],
+    tools: ['Adobe After Effects', 'Adobe Creative Cloud', 'Claude (AI-assisted workflow)'],
     title: 'LaLiga Broadcast Package',
     category: 'broadcast',
     // Confirmed concept work — not commissioned by LaLiga.
@@ -63,6 +65,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'premier-league-broadcast-package',
+    role: ["Creative Direction","Design & Motion"],
+    tools: ['Adobe After Effects', 'Adobe Creative Cloud', 'Claude (AI-assisted workflow)'],
     title: 'Premier League Broadcast Package',
     category: 'broadcast',
     // Confirmed concept work — not commissioned by the Premier League.
@@ -103,12 +107,13 @@ export const projects: Project[] = [
   },
   {
     slug: 'copa-unidavi-2026-opening-sequence',
+    role: ["2D Sports Motion Designer"],
+    tools: ['Adobe After Effects', 'Adobe Creative Cloud', 'Claude (AI-assisted workflow)'],
     title: 'Copa UNIDAVI 2026 — Opening Sequence',
     category: 'broadcast',
     status: 'client',
     // Real client work, credited with the client's approval (confirmed by Fernando).
     client: 'UNIDAVI',
-    year: '2026',
     // Shown with the package layout so the client piece carries the same weight as the concepts.
     featured: true,
     tags: ['Opening sequence'],
@@ -134,6 +139,8 @@ export const projects: Project[] = [
   // Original productions under Fernando’s own brand, MIS — Motion in Sports. Spanish-language, 16:9.
   {
     slug: 'social-brighton',
+    role: ["Full Creative Production"],
+    tools: ['Adobe After Effects', 'Adobe Creative Cloud', 'Claude (AI-assisted workflow)'],
     title: 'Brighton',
     category: 'social',
     status: 'original',
@@ -146,6 +153,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'social-harry-kane',
+    role: ["Full Creative Production"],
+    tools: ['Adobe After Effects', 'Adobe Creative Cloud', 'Claude (AI-assisted workflow)'],
     title: 'Harry Kane',
     category: 'social',
     status: 'original',
@@ -158,6 +167,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'social-riquelme',
+    role: ["Full Creative Production"],
+    tools: ['Adobe After Effects', 'Adobe Creative Cloud', 'Claude (AI-assisted workflow)'],
     title: 'Riquelme',
     category: 'social',
     status: 'original',
@@ -171,6 +182,8 @@ export const projects: Project[] = [
   /* ── Filmmaking & Editing ───────────────────────────────────────────────── */
   {
     slug: 'carrera-popular-aesan-25-aftermovie',
+    role: ["Filmmaking & Editing — Full Production"],
+    tools: ['Adobe After Effects', 'Adobe Creative Cloud', 'Claude (AI-assisted workflow)'],
     title: 'Carrera Popular AESAN 25 — Aftermovie',
     category: 'film',
     status: 'client',

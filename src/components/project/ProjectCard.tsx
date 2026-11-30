@@ -36,6 +36,23 @@ export function ProjectCard({ project, index, href }: ProjectCardProps) {
     </div>
   )
 
+  const credits = (project.role?.length || project.tools?.length) ? (
+    <dl className={s.credits}>
+      {!!project.role?.length && (
+        <div>
+          <dt className="eyebrow">Role</dt>
+          <dd>{project.role.join(', ')}</dd>
+        </div>
+      )}
+      {!!project.tools?.length && (
+        <div>
+          <dt className="eyebrow">Tools</dt>
+          <dd>{project.tools.join(', ')}</dd>
+        </div>
+      )}
+    </dl>
+  ) : null
+
   const handlers = {
     onPointerEnter: () => setActive(true),
     onPointerLeave: () => setActive(false),
@@ -62,6 +79,7 @@ export function ProjectCard({ project, index, href }: ProjectCardProps) {
         </button>
         {meta}
         {project.summary && <p className={s.summary}>{project.summary}</p>}
+        {credits}
         <VideoPlayer
           open={watching}
           onClose={() => setWatching(false)}
@@ -77,6 +95,7 @@ export function ProjectCard({ project, index, href }: ProjectCardProps) {
     <>
       <div className={s.media}>{frame}</div>
       {meta}
+      {credits}
     </>
   )
 

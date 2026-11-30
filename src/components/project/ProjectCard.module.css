@@ -141,3 +141,19 @@
   border-left: 1px solid rgb(12 12 12 / 0.3);
   font-weight: 600;
 }
+
+/* Compact project credits, aligned with the broadcast spec sheets. */
+.credits {
+  display: grid;
+  gap: 0.65rem;
+  padding-top: 0.85rem;
+  margin-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.credits dd {
+  margin-top: 0.25rem;
+  font-size: 0.82rem;
+  color: var(--text-mute);
+  overflow-wrap: anywhere;
+}

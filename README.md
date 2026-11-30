@@ -4,7 +4,7 @@ Sports broadcast design, sports social content and filmmaking & editing.
 
 Homepage prototype built with **React + Vite + TypeScript**, lean CSS Modules and **GSAP** (ScrollTrigger) for motion.
 
-> **Status:** prototype. Every project now has its real media. Credits not yet confirmed (role, tools, some years) show *To be confirmed*. Nothing is deployed yet. Web media lives in `public/media/` and is published with the site on GitHub Pages (see *Media hosting* and *Deploying* below).
+> **Status:** prototype. Every project now has its real media. Role and tools are confirmed for all seven projects; project years are intentionally omitted. Nothing is deployed yet. Web media lives in `public/media/` and is published with the site on GitHub Pages (see *Media hosting* and *Deploying* below).
 
 ---
 
@@ -136,7 +136,7 @@ The site can load every `media/…` file from another host without code changes:
 - `original` — original production under the creator’s own brand (labelled **Original production**; use `brand`, not `client`)
 - `placeholder` — details not provided yet (labelled **Placeholder**)
 
-LaLiga and Premier League packages are confirmed concept work and stay `concept`. Only fill `client`, `year`, `role` and `tools` with verified information.
+LaLiga and Premier League packages are confirmed concept work and stay `concept`. Only fill `client`, `role` and `tools` with verified information. Do not display project years, except when part of an event’s title.
 
 ### 4. Add a new project
 

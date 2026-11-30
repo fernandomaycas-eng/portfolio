@@ -58,7 +58,6 @@ function FeaturedPackage({ project: p, number }: { project: Project; number: num
   const specs = [
     // Concept work has no client by definition; say so rather than "to be confirmed".
     { k: 'Client', v: p.client ?? (p.status === 'concept' ? 'Self-initiated concept' : TBC) },
-    { k: 'Year', v: p.year ?? TBC },
     { k: 'Role', v: p.role?.join(', ') ?? TBC },
     { k: 'Tools', v: p.tools?.join(', ') ?? TBC },
   ]
