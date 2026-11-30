@@ -9,7 +9,7 @@ export function Footer() {
         <p>
           © {year} {site.name}
         </p>
-        <p className={s.note}>Prototype — all media shown are labelled placeholders.</p>
+        <p className={s.note}>{site.role}</p>
         <a href="#top" className={s.top}>
           Back to top <span aria-hidden="true">↑</span>
         </a>

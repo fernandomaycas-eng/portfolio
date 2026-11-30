@@ -8,14 +8,16 @@
 }
 
 .portrait {
-  max-width: 26rem;
+  max-width: 28rem;
 }
 
+/* The lead is a full sentence of profile copy: one step smaller than a headline
+   so it reads as a paragraph and balances the portrait. */
 .lead {
-  font-size: clamp(1.4rem, 1.1rem + 1.3vw, 2.4rem);
-  line-height: 1.2;
+  font-size: clamp(1.25rem, 1rem + 0.9vw, 1.85rem);
+  line-height: 1.25;
   letter-spacing: -0.01em;
-  max-width: 28ch;
+  max-width: 34ch;
   text-wrap: pretty;
 }
 
@@ -50,7 +52,14 @@
 
 @media (min-width: 900px) {
   .layout {
-    grid-template-columns: minmax(16rem, 0.8fr) 2fr;
+    grid-template-columns: minmax(16rem, 1fr) 1.9fr;
     align-items: start;
   }
+}
+
+/* Role heading above the copy, in the display face like the project titles. */
+.role {
+  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+  font-size: clamp(1.9rem, 3.6vw, 3.25rem);
+  line-height: 0.95;
 }

@@ -38,11 +38,20 @@
   margin-top: 0.6rem;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  /* Sized so the full address fits its column; it may break at any character on very narrow screens. */
+  font-size: clamp(1.5rem, 2.6vw, 2.4rem);
   text-transform: uppercase;
   line-height: 1;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   border-bottom: 2px solid var(--volt);
   padding-bottom: 0.2rem;
+  transition: color 0.25s;
+}
+
+a.email:hover,
+a.email:focus-visible {
+  color: var(--volt);
 }
 
 .tbc {
@@ -58,6 +67,9 @@
 }
 
 .link {
+  display: inline-block;
+  padding-block: 0.15rem;
+  font-size: 1.05rem;
   font-weight: 600;
   transition: color 0.25s;
 }
@@ -78,7 +90,8 @@
 
 @media (min-width: 900px) {
   .grid {
-    grid-template-columns: 1.4fr 1fr 0.8fr;
+    /* The email column is the widest so the address stays on one line. */
+    grid-template-columns: 1.1fr 1.4fr 0.6fr;
     gap: 3rem;
   }
 }

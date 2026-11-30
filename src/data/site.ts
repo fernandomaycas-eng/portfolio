@@ -15,16 +15,17 @@ export const site = {
   heroLines: ['Sports.', 'Motion.', 'Broadcast.'],
   intro:
     'Independent creative designing sports broadcast systems, social content and film.',
+  /** Heading shown above the About copy. */
+  aboutTitle: 'Junior Audiovisual Creative',
   about: [
-    'Fernando Maycas is an independent creative working across sports broadcast design, motion graphics, sports social content and audiovisual production.',
-    'The focus is complete visual systems — openers, scoreboards, player cards, lineups, lower thirds and matchday content that hold together from the broadcast to social.',
+    'Junior audiovisual creative with training in Audiovisual Production, 3D Animation and VFX, focused on content creation through generative AI, motion graphics and 3D.',
+    'I work with Midjourney, ComfyUI and AI-based workflows to generate, transform and refine images and audiovisual content, integrating them into Photoshop, After Effects and 3D environments.',
+    'I bring visual judgment, composition, lighting and storytelling skills, together with a solid technical foundation that allows me to iterate quickly, test new tools and adapt content to different digital formats.',
   ],
-  /** Placeholder until a public contact address is chosen. */
-  email: null as string | null,
+  email: 'fernandomaycas@gmail.com' as string | null,
   links: [
-    { label: 'Instagram', href: null },
-    { label: 'LinkedIn', href: null },
-    { label: 'Vimeo', href: null },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/fernando-maycas/' },
+    { label: 'Instagram', href: 'https://www.instagram.com/fernandomaycas/' },
   ] satisfies ContactLink[],
 }
 

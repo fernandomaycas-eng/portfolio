@@ -25,6 +25,7 @@ export const ratioValue: Record<AspectRatio, string> = {
   '16:9': '16 / 9',
   '9:16': '9 / 16',
   '4:5': '4 / 5',
+  '3:4': '3 / 4',
   '1:1': '1 / 1',
 }
 
@@ -33,5 +34,6 @@ export const ratioResolution: Record<AspectRatio, string> = {
   '16:9': '1920 × 1080',
   '9:16': '1080 × 1920',
   '4:5': '1080 × 1350',
+  '3:4': '1200 × 1600',
   '1:1': '1080 × 1080',
 }

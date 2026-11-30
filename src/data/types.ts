@@ -6,7 +6,7 @@
  */
 
 /** Native delivery formats. Frames always render at their true ratio, never cropped to fit. */
-export type AspectRatio = '16:9' | '9:16' | '4:5' | '1:1'
+export type AspectRatio = '16:9' | '9:16' | '4:5' | '3:4' | '1:1'
 
 export type CategoryId = 'broadcast' | 'social' | 'film'
 

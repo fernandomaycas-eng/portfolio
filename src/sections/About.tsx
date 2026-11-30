@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { MediaFrame } from '../components/media/MediaFrame'
 import { SectionHeader } from '../components/ui/SectionHeader'
+import { WipeReveal } from '../components/ui/WipeReveal'
 import { categories } from '../data/categories'
 import { site } from '../data/site'
 import { useReveal } from '../lib/useReveal'
@@ -16,14 +17,23 @@ export function About() {
         <SectionHeader id="about-title" index="04" kicker="About" title={['About']} />
 
         <div className={s.layout}>
-          <div className={s.portrait} data-reveal>
+          {/* Shown whole at its native 3:4 ratio: no cropping. */}
+          <WipeReveal className={s.portrait}>
             <MediaFrame
-              media={{ kind: 'image', aspect: '4:5', alt: 'Portrait placeholder', label: 'Portrait' }}
-              sizes="(min-width: 900px) 30vw, 100vw"
+              media={{
+                kind: 'image',
+                src: 'media/about/portrait.jpg',
+                aspect: '3:4',
+                alt: 'Fernando Maycas smiling on a bridge over the Thames, with the City of London skyline behind him',
+              }}
+              sizes="(min-width: 900px) 28vw, 100vw"
             />
-          </div>
+          </WipeReveal>
 
           <div className={s.copy}>
+            <h3 className={`display ${s.role}`} data-reveal>
+              {site.aboutTitle}
+            </h3>
             {site.about.map((p, i) => (
               <p key={i} className={i === 0 ? s.lead : s.body} data-reveal>
                 {p}
