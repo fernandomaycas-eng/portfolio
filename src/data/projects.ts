@@ -193,6 +193,19 @@ export const projects: Project[] = [
     cover: teaser('film/aesan-25-aftermovie', 'Carrera Popular AESAN 25: runners passing under the start arch'),
     video: { src: 'media/film/aesan-25-aftermovie.mp4', duration: '0:45' },
   },
+  {
+    slug: 'padel-aftermovie',
+    role: ['Filmmaker & Video Editor'],
+    tools: ['Adobe Creative Suite'],
+    title: 'Padel — Aftermovie',
+    category: 'film',
+    // No `status`: whether this was commissioned hasn't been confirmed, so no label or client is shown.
+    tags: ['Aftermovie', 'Filmmaking', 'Editing'],
+    summary:
+      'A padel night under the floodlights: fast-cut rallies and smashes, courtside close-ups and black-and-white moments off the ball.',
+    cover: teaser('film/padel-aftermovie', 'Padel match at night: a player follows through on a shot while their partner holds the net'),
+    video: { src: 'media/film/padel-aftermovie.mp4', duration: '1:00' },
+  },
 ]
 
 export const projectsIn = (category: CategoryId) => projects.filter((p) => p.category === category)

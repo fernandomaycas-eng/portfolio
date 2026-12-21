@@ -73,11 +73,11 @@ public/
 - Typographic hero — *Sports. Motion. Broadcast.* with discipline ticker
 - **01 Broadcast Design** — three packages with the full layout: LaLiga Broadcast Package and Premier League Broadcast Package (concepts, with component strips), then Copa UNIDAVI 2026 — Opening Sequence (client: UNIDAVI)
 - **02 Sports Social Content** — Brighton, Harry Kane and Riquelme (original productions under Fernando’s own brand, MIS — Motion in Sports), 16:9
-- **03 Filmmaking & Editing** — Carrera Popular AESAN 25 — Aftermovie (client: AESAN)
+- **03 Filmmaking & Editing** — Carrera Popular AESAN 25 — Aftermovie (client: AESAN) and Padel — Aftermovie (no client shown), side by side
 - **04 About**
 - **05 Contact**, footer
 
-Project grids adapt automatically: one project spans full width, two sit in a staggered pair, three or more form a row.
+Project grids adapt automatically: one project spans full width, two sit side by side, three or more form a row.
 
 ---
 
@@ -125,8 +125,8 @@ Web media is committed in `public/media/` and published with the site on **GitHu
 | Limit | Value | Current |
 | --- | --- | --- |
 | Single file (git push warns over 50 MiB, rejects over 100 MiB) | keep each file under 50 MiB | largest 48.9 MiB (AESAN aftermovie) |
-| Published Pages site | 1 GB | about 216 MB |
-| Repository (recommended) | under 1 GB | about 215 MB of media |
+| Published Pages site | 1 GB | about 265 MB |
+| Repository (recommended) | under 1 GB | about 264 MB of media |
 | Pages bandwidth (soft) | 100 GB / month | — |
 
 `npm run media:limits` checks the files and `dist/` against these limits, and runs in CI and before every deploy. Re-encode anything that would exceed 50 MiB rather than committing it. Replacing a video adds its full size to the repository history again, so prefer final exports.

@@ -10,15 +10,15 @@ interface ProjectGridProps {
   startIndex?: number
   /**
    * Column layout from 900px up. `auto` picks one column for a single project,
-   * a staggered pair for two, and an even row of three or more.
+   * an even pair for two, and an even row of three or more.
    */
-  layout?: 'auto' | 'single' | 'staggered' | 'row'
+  layout?: 'auto' | 'single' | 'pair' | 'staggered' | 'row'
 }
 
 export function ProjectGrid({ projects, startIndex = 0, layout = 'auto' }: ProjectGridProps) {
   const grid = useRef<HTMLDivElement>(null)
   const resolved =
-    layout !== 'auto' ? layout : projects.length === 1 ? 'single' : projects.length === 2 ? 'staggered' : 'row'
+    layout !== 'auto' ? layout : projects.length === 1 ? 'single' : projects.length === 2 ? 'pair' : 'row'
 
   // Cards rise in, in batches, as they enter the viewport.
   useGSAP(
