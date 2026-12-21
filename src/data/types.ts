@@ -67,7 +67,8 @@ export interface Project {
   category: CategoryId
   /** Discipline tags, e.g. "Lower thirds", "Player cards". */
   tags: string[]
-  status: ProjectStatus
+  /** Leave undefined until confirmed; no label is shown. */
+  status?: ProjectStatus
   /** Only fill in when publication rights are confirmed. */
   client?: string
   /** Creator-owned production brand, distinct from an external client. */

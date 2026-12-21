@@ -5,6 +5,23 @@
 }
 
 @media (min-width: 900px) {
+  .grid[data-layout='pair'] {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 0;
+  }
+
+  /* Both cards share rows (frame, title, summary, credits), so everything lines up across the pair. */
+  .grid[data-layout='pair'] > * {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 4;
+    align-content: start;
+  }
+
+  .grid[data-layout='pair'] > * > :nth-child(4) {
+    margin-top: 0;
+  }
+
   .grid[data-layout='staggered'] {
     grid-template-columns: 1fr 1fr;
     padding-bottom: clamp(3rem, 8vw, 8rem);

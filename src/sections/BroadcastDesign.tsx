@@ -69,7 +69,7 @@ function FeaturedPackage({ project: p, number }: { project: Project; number: num
         <h3 id={titleId} className={`display ${s.projectTitle}`}>
           {p.title}
         </h3>
-        <StatusTag status={p.status} />
+        {p.status && <StatusTag status={p.status} />}
         {/* Commissioned work names its client up front, setting it apart from the concepts. */}
         {p.status === 'client' && p.client && <span className={s.client}>for {p.client}</span>}
       </div>
